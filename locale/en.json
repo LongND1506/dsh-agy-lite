@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Antigravity Lite",
+    "description": "Adds the `antigravity` model provider backed by the Antigravity CLI (`agy`). The catalogue comes from `agy models` and folds the per-effort variants into one entry per model with real effort levels; each turn sends the serialized transcript over stdin with `agy --input-format stream-json --output-format stream-json`, and the final text is streamed back. A composer pill reads `agy usage --json` through the Host and shows the weekly Gemini and Claude allowances, with the five-hour buckets and reset times on hover. Text only: agy's own tools are not DSH tools, so the model cannot call DSH bash/read/edit; the default plan mode is read-only. Requirements: the agy CLI installed and signed in (`agy login`). Configure the row in `cordis.patch.yml` or keep the defaults. Turning the plugin off removes the route and the pill."
+  }
+}

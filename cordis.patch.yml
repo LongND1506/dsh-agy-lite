@@ -1,0 +1,17 @@
+# dsh-agy-lite — Antigravity models for DeepSeek Harness.
+#
+# 1. The old dsh-antigravity row is disabled if that bundle is still installed;
+#    this plugin owns the same `antigravity` route.
+# 2. Configure the row below or leave it empty for the defaults.
+#
+# Useful config keys (all optional):
+#   bin (~/.local/bin/agy), mode (plan|accept-edits|auto),
+#   cwd, maxOutputTokens (32768), timeoutMs (600000), quotaTimeoutMs (20000),
+#   skipPermissions (false), showQuota (true)
+- id: llm-antigravity
+  name: dsh-antigravity
+  disabled: true
+- insert:
+    - id: llm-agy-lite
+      name: dsh-agy-lite
+      config: {}

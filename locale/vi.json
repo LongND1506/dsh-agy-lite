@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Antigravity Lite",
+    "description": "Thêm provider `antigravity` dùng Antigravity CLI (`agy`). Catalogue lấy từ `agy models`, gộp các biến thể theo effort thành một mục/model với effort level thật; mỗi lượt gửi transcript qua stdin bằng `agy --input-format stream-json --output-format stream-json` và stream text cuối về DSH. Pill dưới composer đọc `agy usage --json` qua Host, hiện hạn mức tuần của Gemini và Claude, rê chuột để xem bucket 5 giờ và ngày reset. Chỉ text: tool của agy không phải tool DSH nên model không gọi được bash/read/edit của DSH; mode mặc định `plan` chỉ đọc. Yêu cầu: đã cài agy CLI và đăng nhập (`agy login`). Sửa row trong `cordis.patch.yml` hoặc dùng mặc định. Tắt plugin thì route và pill biến mất."
+  }
+}
