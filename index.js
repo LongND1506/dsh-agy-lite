@@ -107,6 +107,39 @@ class AgyAdapter {
     return undefined
   }
 
+  imageRequestPricing() {
+    // Text-only bridge: an image in durable history contributes no visual
+    // tokens to this route, and its placeholder is what the model sees. This
+    // method must exist even though the model advertises no image input:
+    // compaction calls it when switching to this route.
+    return {
+      priceImages: images => images.map(({ attachment, offloaded }) => {
+        const name = typeof attachment?.name === 'string' && attachment.name.length > 0 ? ` "${attachment.name}"` : ''
+        return {
+          visualTokens: 0,
+          text: offloaded === true
+            ? `\n[image${name} was offloaded]\n`
+            : `\n[image${name} omitted: this route is text only]\n`,
+        }
+      }),
+    }
+  }
+
+  imageRequestTarget(_provider, _model, image) {
+    // Only used by generic image tooling before it learns the model is text
+    // only; return a valid, conservative target so callers never see undefined.
+    const sourceWidth = Math.max(1, Number(image?.width) || 1024)
+    const sourceHeight = Math.max(1, Number(image?.height) || 1024)
+    const scale = Math.min(1, 1024 / Math.max(sourceWidth, sourceHeight))
+    const maxImageBytes = 4 * 1024 * 1024
+    return {
+      width: Math.max(1, Math.round(sourceWidth * scale)),
+      height: Math.max(1, Math.round(sourceHeight * scale)),
+      maxImageBytes,
+      imageTargetBytes: Math.floor(maxImageBytes * 0.75),
+    }
+  }
+
   async catalogueFor(force = false) {
     const now = Date.now()
     if (!force && this.catalogue !== undefined) {

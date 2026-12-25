@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Antigravity (agy CLI) models for DeepSeek Harness: dynamic catalogue from `agy models`, real effort levels, one stdin prompt per turn, and a composer allowance pill from `agy usage`.",
   "type": "module",

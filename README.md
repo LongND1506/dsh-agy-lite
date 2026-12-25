@@ -120,7 +120,7 @@ Ví dụ:
 - **Text-only bridge**: model nhận transcript nhưng **không gọi được tool DSH** (bash/read/edit/patch). Nó cũng không có quyền trả tool call về DSH. Phù hợp hỏi–đáp, viết, phân tích, review; không phù hợp để sửa file qua tool DSH.
 - **Tool của agy**: agy có tool riêng; adapter bỏ qua các `step_update` tool. Ở `mode: plan` agy chỉ đọc. Nếu đổi `accept-edits`/`auto`, agy có thể tự sửa file trong `cwd` ngoài log/approval của DSH — chỉ bật khi bạn chấp nhận.
 - **Chi phí nền**: mỗi lượt agy mang theo system prompt + tool schema (~21–22k token đầu vào). Cache của agy có thể giảm phần này (`cache_read_tokens`), nhưng không đảm bảo; DSH hiển thị đúng phần chưa cache + cached.
-- **Ảnh/PDF**: không hỗ trợ; ảnh trong prompt được thay bằng ghi chú text.
+- **Ảnh/PDF**: không hỗ trợ; ảnh trong prompt được thay bằng ghi chú text. Adapter vẫn cài `imageRequestPricing`/`imageRequestTarget` để DSH compact hoặc đổi model khi lịch sử có ảnh — thiếu hai method này sẽ gây lỗi `MODEL_SWITCH_COMPACTION_FAILED`.
 - **Tham số**: `temperature`, `stop`, `max_tokens` không được truyền (agy print không có cờ tương ứng).
 - **Một lượt = một process agy**. Không giữ conversation riêng; mỗi lượt nhận toàn bộ transcript hiện tại của DSH.
 - **Login**: agy dùng tài khoản Antigravity của bạn; plugin không đọc/ghi credential, chỉ gọi CLI.

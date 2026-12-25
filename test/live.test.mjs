@@ -45,6 +45,18 @@ console.log('resolved:', JSON.stringify(info))
 assert.equal(info.context.contextWindow, 1048576)
 assert.deepEqual(info.reasoning.efforts.map(effort => effort.id), ['low', 'medium', 'high', 'xhigh'])
 
+const pricing = holder.adapter.imageRequestPricing('antigravity', 'claude-opus-5-5')
+assert.equal(typeof pricing.priceImages, 'function')
+const prices = pricing.priceImages([{
+  type: 'image',
+  attachment: { attachmentId: 'img-1', mediaType: 'image/png', bytes: 10, width: 1, height: 1, name: 'shot.png' },
+}])
+assert.equal(prices[0].visualTokens, 0)
+assert.match(prices[0].text, /text only/)
+const target = holder.adapter.imageRequestTarget('antigravity', 'claude-opus-5-5', { width: 640, height: 480 })
+assert.equal(target.width, 640)
+assert.equal(target.height, 480)
+
 const chunks = []
 for await (const chunk of holder.adapter.stream({
   provider: 'antigravity',
